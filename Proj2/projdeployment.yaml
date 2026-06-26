@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: proj-deployment
+  labels:
+    app: proj-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: proj-deployment
+  template:
+    metadata:
+      labels:
+        app: proj-deployment
+    spec:
+      containers:
+      - name: projdepljar
+        image: deepikkaa20/projimg:latest
+        ports:
+        - containerPort: 80
+        
